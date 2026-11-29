@@ -1,4 +1,4 @@
-from django.db.utils import OperationalError
+from django.db import DatabaseError, OperationalError
 from .models import Stay
 
 INITIAL_STAYS = [
@@ -189,6 +189,6 @@ def ensure_stays_seeded():
             return
         for item in INITIAL_STAYS:
             Stay.objects.get_or_create(slug=item['slug'], defaults=item)
-    except OperationalError:
+    except (OperationalError, DatabaseError):
         # Database migrations have not been applied yet.
         return

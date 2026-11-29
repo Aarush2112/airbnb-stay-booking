@@ -111,7 +111,7 @@
     {% for item in related_stays %}
     <a href="{% url 'website:stay_detail' item.slug %}" class="stay-card">
       <div class="stay-thumb">
-        <img src="{% static 'website/images/' %}{{ item.image_filename }}" alt="{{ item.title }}">
+        <img src="{% static 'website/images/' %}{{ item.image_filename }}" alt="{{ item.title }}" loading="lazy">
       </div>
       <div class="stay-body">
         <div class="stay-top">

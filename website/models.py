@@ -41,6 +41,7 @@ class Stay(models.Model):
     def __str__(self):
         return f'{self.title} ({self.location})'
 
+    @property
     def amenity_list(self):
         return [item.strip() for item in self.amenities.split(',') if item.strip()]
 

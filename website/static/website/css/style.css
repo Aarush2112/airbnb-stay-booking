@@ -579,11 +579,19 @@ img {
 
 .price-estimate {
   background: var(--surface);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 0.9rem;
   margin-bottom: 14px;
   display: none;
+  transition: all 0.15s ease;
+}
+
+.price-estimate.has-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: #f5c2c0;
 }
 
 .auth-wrapper {

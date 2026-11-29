@@ -97,6 +97,8 @@ def stay_detail(request, slug):
         try:
             check_in_date = date.fromisoformat(form_data['check_in'])
             check_out_date = date.fromisoformat(form_data['check_out'])
+            if check_in_date < date.today():
+                errors.append('Check-in date cannot be in the past.')
             if check_out_date <= check_in_date:
                 errors.append('Check-out date must be after check-in date.')
         except ValueError:
@@ -198,7 +200,7 @@ def login_view(request):
             if user is not None:
                 login(request, user)
                 messages.success(request, f'Welcome back, {user.first_name or user.username}!')
-                next_url = request.GET.get('next')
+                next_url = request.POST.get('next') or request.GET.get('next')
                 if next_url and next_url.startswith('/'):
                     return redirect(next_url)
                 return redirect('website:home')
@@ -227,6 +229,8 @@ def signup_view(request):
             errors.append('Full name is required.')
         if not username:
             errors.append('Username is required.')
+        elif ' ' in username:
+            errors.append('Username cannot contain spaces.')
         elif User.objects.filter(username__iexact=username).exists():
             errors.append('That username is already taken.')
 

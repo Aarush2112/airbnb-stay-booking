@@ -38,7 +38,7 @@
       {% for stay in featured_stays %}
         <a href="{% url 'website:stay_detail' stay.slug %}" class="stay-card">
           <div class="stay-thumb">
-            <img src="{% static 'website/images/' %}{{ stay.image_filename }}" alt="{{ stay.title }}">
+            <img src="{% static 'website/images/' %}{{ stay.image_filename }}" alt="{{ stay.title }}" loading="lazy">
             <span class="stay-badge">{{ stay.host_badge }}</span>
           </div>
           <div class="stay-body">
@@ -47,7 +47,7 @@
               <span class="stay-rating">&#9733; {{ stay.rating }}</span>
             </div>
             <p class="stay-title">{{ stay.title }}</p>
-            <div class="stay-meta">{{ stay.max_guests }} guests &middot; {{ stay.bedrooms }} bedrooms</div>
+            <div class="stay-meta">{{ stay.max_guests }} guest{{ stay.max_guests|pluralize }} &middot; {{ stay.bedrooms }} bedroom{{ stay.bedrooms|pluralize }}</div>
             <div class="stay-price"><strong>${{ stay.price_per_night }}</strong> night</div>
           </div>
         </a>
